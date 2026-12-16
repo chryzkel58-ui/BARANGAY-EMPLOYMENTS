@@ -1,0 +1,43 @@
+CREATE DATABASE barangay_employment;
+
+USE barangay_employment;
+
+CREATE TABLE applicants (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(150) NOT NULL,
+    age INT,
+    gender VARCHAR(20),
+    address VARCHAR(255),
+    contact VARCHAR(20),
+    email VARCHAR(100),
+    education VARCHAR(100),
+    skills TEXT,
+    status VARCHAR(30) DEFAULT 'Pending',
+    date_registered TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE jobs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    job_title VARCHAR(150) NOT NULL,
+    company VARCHAR(150),
+    description TEXT,
+    qualifications TEXT,
+    vacancies INT,
+    date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    applicant_id INT,
+    job_id INT,
+    application_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) DEFAULT 'Pending',
+    FOREIGN KEY (applicant_id) REFERENCES applicants(id),
+    FOREIGN KEY (job_id) REFERENCES jobs(id)
+);
+
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
